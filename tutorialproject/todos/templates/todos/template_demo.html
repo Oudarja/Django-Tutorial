@@ -1,0 +1,11 @@
+<h1>{{name}}</h1>
+<h1>{{age}}</h1>
+<h1>{{skills}}</h1>
+
+<ul>
+    {% for skill in skills %}
+        <li>{{ skill }}</li>
+    {% endfor %}
+</ul>
+
+<p>{{ name }} is {{ age }} years old and knows {{ skills|join:", " }}.</p>

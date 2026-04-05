@@ -1,0 +1,5 @@
+<form method="POST" action="{% url 'post-example' %}">
+    {% csrf_token %}
+    <input type="text" name="data" placeholder="Enter todo title">
+    <button type="submit">Send POST Request</button>
+</form>
