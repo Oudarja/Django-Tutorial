@@ -1,5 +1,7 @@
 from urllib import request
-from .forms import PersonForm
+
+from .models import Todo ,Person
+from .forms import PersonForm, TodoForm
 from django.shortcuts import redirect, render
 from django.http import HttpResponse,HttpResponseNotAllowed
 
@@ -65,6 +67,27 @@ def template_view(request):
     return render(request, 'todos/template_demo.html', context)
 
 
+def todos_view(request):
+    if request.method == 'POST':
+        # handle the post request here
+        form=TodoForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return HttpResponse("Todo created successfully!")
+    else:
+        form=TodoForm()
+        todos=Todo.objects.all()
+        return render(request, 'todos/todos.html', {'form': form, 'todos': todos})
+
+
+
+
+def person_details(request,person_id):
+    person=Person.objects.filter(id=person_id).first()
+
+    return render(request,'todos/person_details.html',{'person': person})
+
 # all are in the above are the views that we have created in the todos app and 
 # we will be using these views in the urls.py file of the todos app to map the 
 # urls to these views. ALL are these get requests where we client is sending a get
@@ -105,4 +128,22 @@ def post_example(request):
 
 
 
+# delete a todo item using post request and form in django
 
+def delete_todo(request, todo_id):
+    todo = Todo.objects.filter(id=todo_id).first()
+    if todo:
+        todo.delete()
+        return HttpResponse("Todo deleted successfully!")
+    else:
+        return HttpResponse("Todo not found.")
+    
+
+# def toggle_todo(request, todo_id):
+#     todo = Todo.objects.filter(id=todo_id).first()
+#     if todo:
+#         todo.completed = not todo.completed
+#         todo.save()
+#         return HttpResponse("Todo toggled successfully!")
+#     else:
+#         return HttpResponse("Todo not found.")

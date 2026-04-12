@@ -17,5 +17,8 @@ urlpatterns=[
     path('submit-endpoint',views.submit_view,name='submit'),
     path('submit-form',views.submit_django_form,name='submit-form'),
     path('template-demo',views.template_view,name='template-demo'),
+    path('todos',views.todos_view,name='todos'),
+    path('person/<int:person_id>',views.person_details,name='person-details'),
+    path('delete-todo/<int:todo_id>',views.delete_todo,name='delete-todo'),
 ]
 

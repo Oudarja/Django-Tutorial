@@ -1,5 +1,16 @@
 from django.db import models
 
+
+class Person(models.Model):
+    def __str__(self):
+        return f"{self.id} - {self.name}"
+
+
+class PriorityChoices(models.IntegerChoices):
+    LOW = 1, 'Low'
+    MEDIUM = 2, 'Medium'
+    HIGH = 3, 'High'
+
 # Create your models here.
 # it is a database model that we will use to store the todos in the database.
 # It has three fields: title, description and completed. The title is a CharField 
@@ -10,6 +21,16 @@ class Todo(models.Model):
     title = models.CharField(max_length=200)
     description = models.TextField(max_length=1000)
     completed = models.BooleanField(default=False)
+    deadline= models.DateTimeField(null=True, blank=True)
+    priority=models.IntegerField(choices=PriorityChoices.choices, null=True,blank=True)
+    
+    # this is a string representation of the model that will be used 
+    # in the admin panel and in the shell when we print the todo object.
+    def __str__(self):
+        return f"{self.id} - {self.title}"
+
+
+
     
 
 
