@@ -115,7 +115,17 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
+# here we are specifying the url for the static files and the directory 
+# where the static files are located. example if we have a static file called 
+# style.css in the static folder of the todos app then we can access it in the 
+# template using the url {% static 'todos/style.css' %} and it will look for the 
+# style.css file in the static folder of the todos app and then serve it to the client.
+# If we have more than one app with static files then we can specify the directory for 
+# each app in the STATICFILES_DIRS setting and then we can access the static files in the
+# template using the url {%. static 'app_name/file_name' %} and it will look for the file 
+# in the static folder of that app and then serve it to the client. 
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [BASE_DIR / "static"]
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

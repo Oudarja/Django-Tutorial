@@ -16,10 +16,15 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path,include
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('',include('todos.urls')),
 ]
 
+# this is for serving the static files in development mode and it will look for the static files 
+# in the static folder of the app and then serve it to the client.
+urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
