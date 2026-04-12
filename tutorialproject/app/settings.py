@@ -72,6 +72,24 @@ WSGI_APPLICATION = 'app.wsgi.application'
 
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
+# here we are using sqlite3 database which is a file based database and it is suitable for development 
+# and testing purposes. In production we can use other databases like postgresql, mysql etc. We can also 
+# use the same database in production but it is not recommended as it is not suitable for handling high 
+# traffic and concurrent requests.
+# IN case of supoose mysql database is used in production then we need to install the mysql client library 
+# and then we need to chnage the database settings in the settings.py file to use mysql database instead of 
+# sqlite3 database. and the changes will be like this:
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.mysql',
+#         'NAME': 'your_database_name',
+#         'USER': 'your_database_user',
+#         'PASSWORD': 'your_database_password',
+#         'HOST': 'your_database_host',
+#         'PORT': 'your_database_port',
+#     }
+# } and then we need to run the migrations to create the tables in the mysql database and then we can use the 
+# mysql database in production.
 
 DATABASES = {
     'default': {
